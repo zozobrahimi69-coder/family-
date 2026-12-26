@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#173d32">
+<title>OUR LITTLE WORLD — عالمنا الصغير</title>
+<style>
+:root{--wine:#6e1f35;--green:#173d32;--green2:#245442;--cream:#f4ead9;--gold:#d6b879;--ink:#2c211d}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#102c26;color:var(--cream);font-family:"Tahoma","Arial",sans-serif;overflow-x:hidden}
+button,input,textarea{font:inherit}button{cursor:pointer}
+.scene{min-height:100svh;display:none;position:relative;padding:28px 18px 50px;overflow:hidden}.scene.active{display:flex;flex-direction:column;align-items:center;justify-content:center}
+.bg-glow:before{content:"";position:absolute;inset:-20%;background:radial-gradient(circle at 50% 20%,#42644c88,transparent 48%),radial-gradient(circle at 10% 90%,#8c344255,transparent 35%);pointer-events:none}
+.kicker{letter-spacing:3px;color:var(--gold);font-size:.75rem;text-align:center}.heading{font-family:Georgia,serif;font-size:clamp(2rem,7vw,4.4rem);font-weight:normal;text-align:center;margin:10px 0;color:#f8eddb}.sub{max-width:680px;text-align:center;line-height:1.9;color:#e8dcc8}
+.btn{border:1px solid var(--gold);background:linear-gradient(135deg,#8b3048,#5f1d32);color:#fff4e4;padding:13px 28px;border-radius:4px;box-shadow:0 8px 25px #0004;transition:.25s}.btn:hover{transform:translateY(-2px);filter:brightness(1.12)}.btn.secondary{background:#183e32}.small{font-size:.85rem;color:#d7c6ad}
+.snow{position:absolute;inset:0;pointer-events:none;opacity:.65;background-image:radial-gradient(2px 2px at 20px 30px,#fff 98%,transparent),radial-gradient(1px 1px at 80px 110px,#fff 98%,transparent),radial-gradient(2px 2px at 150px 70px,#fff 98%,transparent),radial-gradient(1px 1px at 210px 160px,#fff 98%,transparent);background-size:260px 220px;animation:snow 16s linear infinite}
+@keyframes snow{to{background-position:0 220px}}
+.door-wrap{position:relative;width:min(78vw,390px);height:min(67vh,570px);min-height:390px;perspective:1200px;margin:22px auto}
+.door-frame{position:absolute;inset:0;border:13px solid #4b291e;border-radius:7px;background:#291a16;box-shadow:0 0 0 4px #c29c5c,0 25px 55px #0008;padding:9px}
+.door{height:100%;width:100%;transform-origin:right center;transition:transform 1.6s cubic-bezier(.2,.8,.2,1);background:repeating-linear-gradient(90deg,#6c3926 0 7px,#79452f 8px 18px,#603321 19px 24px);border:3px solid #3a2119;position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:18px}
+.door:before,.door:after{content:"";position:absolute;left:12%;right:12%;height:28%;border:5px solid #49291d;box-shadow:inset 0 0 0 2px #a56c43}.door:before{top:8%}.door:after{bottom:8%}
+.wreath{z-index:1;width:118px;height:118px;border:15px dotted #244b34;border-radius:50%;display:grid;place-items:center;color:#e6c77e;font-size:2rem;filter:drop-shadow(0 5px 5px #0007)}
+.door-label{z-index:1;color:#f6e6c9;text-align:center;font-family:Georgia,serif;letter-spacing:2px;font-size:1.2rem;text-shadow:0 2px 4px #000}
+.knob{position:absolute;right:8%;top:49%;width:15px;height:15px;border-radius:50%;background:#e4c47e;box-shadow:0 0 10px #f3d68c}
+.door.open{transform:rotateY(-105deg)}
+.film-box{width:min(92vw,850px);aspect-ratio:16/9;background:linear-gradient(145deg,#251c1b,#563342 55%,#172f29);border:1px solid #c9a96a;box-shadow:0 20px 60px #0007;display:grid;place-items:center;position:relative;text-align:center;padding:24px}
+.film-box:before{content:"";position:absolute;inset:12px;border:1px solid #c9a96a66}
+.film-content{position:relative;max-width:600px}.film-icon{font-size:3rem}.film-controls{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:18px}
+.progress{height:4px;background:#ffffff22;width:min(80vw,600px);margin:15px auto}.progress span{display:block;height:100%;width:0;background:var(--gold);transition:width .5s}
+.tree-area{position:relative;width:min(94vw,700px);height:590px;max-height:72vh;min-height:480px;display:flex;align-items:flex-end;justify-content:center}
+.tree{position:absolute;bottom:45px;width:0;height:0;border-left:190px solid transparent;border-right:190px solid transparent;border-bottom:440px solid #1c5940;filter:drop-shadow(0 18px 15px #0006)}
+.tree:before{content:"";position:absolute;left:-150px;top:105px;border-left:150px solid transparent;border-right:150px solid transparent;border-bottom:350px solid #23694a}
+.tree:after{content:"";position:absolute;left:-110px;top:215px;border-left:110px solid transparent;border-right:110px solid transparent;border-bottom:250px solid #2b7650}
+.trunk{position:absolute;bottom:10px;width:70px;height:100px;background:linear-gradient(90deg,#4a281c,#805037,#48281d);z-index:0}
+.star{position:absolute;bottom:475px;font-size:3rem;color:#f4d98c;text-shadow:0 0 20px #f9d98b;z-index:2}
+.orb{position:absolute;z-index:3;width:15px;height:15px;border-radius:50%;background:#d7b66c;box-shadow:0 0 12px #f3d88a;animation:twinkle 2s infinite alternate}
+@keyframes twinkle{to{filter:brightness(1.8);transform:scale(1.2)}}
+.train{position:absolute;top:5%;left:-30%;font-size:2.5rem;white-space:nowrap;animation:fly 18s linear infinite;z-index:4;filter:drop-shadow(0 4px 5px #0008)}
+@keyframes fly{to{left:110%}}
+.tree-note{position:absolute;bottom:0;color:#e8d6b8;font-size:.8rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:14px;width:min(95vw,850px);margin:22px auto}
+.person-card{min-height:120px;border:1px solid #c7a66b;background:linear-gradient(145deg,#7b2b40,#4b1e30);color:#fff1dc;padding:20px 12px;border-radius:5px;box-shadow:0 8px 20px #0004;transition:.2s}
+.person-card:hover{transform:translateY(-5px) rotate(-1deg)}.person-card .name{font-size:1.15rem}.person-card .hint{font-size:.75rem;color:#e8cfa4;margin-top:8px}
+.modal{position:fixed;inset:0;background:#081c18dd;display:none;align-items:center;justify-content:center;padding:20px;z-index:20}.modal.show{display:flex}.letter{width:min(92vw,560px);background:#f2e6d2;color:#35251f;padding:30px;border:7px double #b79557;box-shadow:0 20px 60px #0009;position:relative}.letter h2{color:#76283c;font-family:Georgia,serif;font-weight:normal}.letter p{line-height:2}.close{position:absolute;left:12px;top:8px;border:0;background:none;color:#5c2634;font-size:1.5rem}
+.panel{width:min(94vw,760px);background:#f3e8d6;color:#33251f;padding:22px;border:1px solid #c9a96a;box-shadow:0 15px 45px #0005}.panel h2{color:#70283d;text-align:center;font-weight:normal}.panel textarea,.panel input{width:100%;padding:12px;border:1px solid #c4ad8b;background:#fffaf1;color:#33251f;border-radius:3px;margin:8px 0}.wish-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:18px}.wish{background:#fff9ed;border-right:4px solid #9a3d50;padding:14px;color:#433129;line-height:1.7;overflow-wrap:anywhere}
+.final-frame{width:min(92vw,760px);aspect-ratio:16/9;border:2px dashed #d3b575;background:linear-gradient(135deg,#274638,#6d3042);display:grid;place-items:center;text-align:center;padding:25px}
+footer{position:absolute;bottom:12px;color:#d0b98f;font-size:.7rem;opacity:.8}
+@media(max-width:500px){.door-wrap{width:82vw;height:55vh;min-height:370px}.tree{border-left-width:145px;border-right-width:145px;border-bottom-width:370px}.tree:before{left:-115px;top:85px;border-left-width:115px;border-right-width:115px;border-bottom-width:295px}.tree:after{left:-85px;top:180px;border-left-width:85px;border-right-width:85px;border-bottom-width:210px}.star{bottom:405px}.tree-area{height:510px;min-height:440px}.heading{font-size:2.3rem}}
+</style>
+</head>
+<body>
+<section id="welcome" class="scene active bg-glow">
+ <div class="snow"></div><div class="kicker">A FAMILY CHRISTMAS EXPERIENCE · 2027</div>
+ <h1 class="heading">OUR LITTLE WORLD</h1><p class="sub">عالم صغير يجمع حكاياتنا، ذكرياتنا، ومحبتنا… أهلاً بكم في بيتنا.</p>
+ <div class="door-wrap"><div class="door-frame"><div class="door" id="door"><div class="wreath">✦</div><div class="door-label">MERRY CHRISTMAS<br><span style="font-family:Tahoma;font-size:.8rem;letter-spacing:0">افتحوا الباب لتبدأ الحكاية</span></div><div class="knob"></div></div></div></div>
+ <button class="btn" id="openDoor">افتح الباب</button><p class="small">نسخة تجريبية — يمكن تعديل الأسماء والرسائل لاحقاً</p>
+ <footer>صُنع بمحبة لعائلتنا</footer>
+</section>
+
+<section id="film" class="scene bg-glow">
+ <div class="snow"></div><div class="kicker">CHAPTER 01</div><h1 class="heading">حكايتنا عبر الأجيال</h1>
+ <p class="sub">فيلم عائلي تجريبي. هذا مكان الفيديو النهائي الذي سننتجه لاحقاً بالفرنسية مع ترجمة عربية.</p>
+ <div class="film-box"><div class="film-content"><div class="film-icon">🏡 ✨</div><h2>من بيتٍ صغير بدأت الحكاية</h2><p id="filmCaption" class="sub">كبر الأبناء، وتفرّعت العائلة، لكن المحبة بقيت تجمع القلوب.</p><div class="progress"><span id="filmProgress"></span></div><div class="small" id="filmTime">مشهد تجريبي 1 من 4</div></div></div>
+ <div class="film-controls"><button class="btn secondary" id="nextFilm">المشهد التالي</button><button class="btn" id="skipFilm">تجاوز الفيلم التجريبي</button></div>
+ <footer>الفيلم النهائي سيُضاف كملف فيديو مستقل</footer>
+</section>
+
+<section id="treeScene" class="scene bg-glow">
+ <div class="snow"></div><div class="kicker">CHAPTER 02</div><h1 class="heading">شجرتنا العائلية</h1><p class="sub">كل بطاقة تحمل رسالة صغيرة… اختاروا أسماءكم لقراءة رسائلكم.</p>
+ <div class="tree-area"><div class="train">🦌 🦌 🛷 🎅</div><div class="star">★</div><div class="tree" id="tree"></div><div class="trunk"></div><div class="tree-note">تضيء الشجرة بوجودكم</div></div>
+ <div class="small">اضغطوا على البطاقة التي تحمل اسمكم</div><div class="cards" id="peopleCards"></div>
+ <button class="btn" id="toWishes">انتقلوا إلى جدار الأمنيات</button>
+</section>
+
+<section id="wishesScene" class="scene bg-glow">
+ <div class="snow"></div><div class="kicker">CHAPTER 03</div><h1 class="heading">أمنياتنا لعام 2027</h1><p class="sub">اكتبوا أمنية تتمنون أن ترافق عائلتنا في السنة الجديدة.</p>
+ <div class="panel"><h2>أضيفوا أمنيتكم إلى جدار العائلة</h2><input id="wishName" placeholder="اسمك (اختياري)"><textarea id="wishText" rows="3" placeholder="أمنيتي لعائلتنا هي…"></textarea><div style="text-align:center"><button class="btn" id="addWish">أضف أمنيتي</button></div><div class="wish-list" id="wishList"><div class="wish">أن تبقى المحبة واللمة بيننا دائماً. — أمنية تجريبية</div></div></div>
+ <button class="btn" id="toFinal" style="margin-top:22px">إلى ختام حكايتنا</button>
+</section>
+
+<section id="finalScene" class="scene bg-glow">
+ <div class="snow"></div><div class="kicker">OUR FAMILY · 2027</div><h1 class="heading">وما زالت حكايتنا مستمرة</h1>
+ <div class="final-frame"><div><div style="font-size:3rem">🤍 🏡 🤍</div><h2>صورتنا العائلية هنا</h2><p>مساحة مخصصة لإضافة الصورة الجماعية الحقيقية لاحقاً.</p></div></div>
+ <p class="sub">سنة جديدة سعيدة لعائلتنا. عسى أن تبقى بيوتنا عامرة بالمحبة، وقلوبنا متقاربة، وأيامنا مليئة بالخير.</p>
+ <button class="btn" id="restart">إعادة التجربة من البداية</button><footer>OUR LITTLE WORLD — 2027</footer>
+</section>
+
+<div class="modal" id="letterModal"><div class="letter"><button class="close" id="closeLetter">×</button><div class="kicker" style="color:#9b7540">A LETTER FOR YOU</div><h2 id="letterTitle">رسالة إليك</h2><p id="letterBody"></p><p style="color:#8b6c45">بكل المحبة، عائلتك 🤍</p></div></div>
+<script>
+const $=s=>document.querySelector(s);
+const scenes=['welcome','film','treeScene','wishesScene','finalScene'];
+function show(id){scenes.forEach(x=>$('#'+x).classList.toggle('active',x===id));window.scrollTo(0,0)}
+$('#openDoor').addEventListener('click',()=>{$('#door').classList.add('open');setTimeout(()=>show('film'),1150)});
+const filmScenes=[
+ ['من بيتٍ صغير بدأت الحكاية','في بيت العائلة، اجتمع الجد والجدة وأبناؤهما حول تفاصيل الأيام البسيطة.'],
+ ['كبر الأبناء وتوسّعت العائلة','مرّت السنوات، وكبر الصغار، وبنى كل واحد منهم بيته وحكايته.'],
+ ['المحبة التي لا تغيب','قد يتغير شكل البيت مع الزمن، لكن ما زرعه الأحبة في قلوبنا يبقى حاضراً في أفعالنا.'],
+ ['إرثنا الأجمل هو نحن','حين نتعاون ونتراحم ونقف إلى جانب بعضنا، تستمر الحكاية جيلاً بعد جيل.']
+];let filmIndex=0;
+function updateFilm(){const s=filmScenes[filmIndex];$('#filmCaption').textContent=s[1];$('#filmTime').textContent=`مشهد تجريبي ${filmIndex+1} من 4` ;$('#filmProgress').style.width=((filmIndex+1)/4*100)+'%'}
+$('#nextFilm').onclick=()=>{if(filmIndex<3){filmIndex++;updateFilm()}else show('treeScene')};
+$('#skipFilm').onclick=()=>show('treeScene');
+const family=[
+ ['قيس','شكراً لأنك كنت سنداً للعائلة، ولأنك تحاول دائماً أن تجمع القلوب حول المحبة.'],
+ ['فطيمة','وجودك وحنانك يضيفان دفئاً خاصاً إلى البيت. شكراً لكل ما تقدمينه.'],
+ ['شوقي','لك مكانك وحكايتك في هذا البيت الكبير. نتمنى لك عاماً مليئاً بالخير.'],
+ ['عفاف','شكراً لكل لحظة طيبة ولكل أثر جميل تتركينه في العائلة.'],
+ ['طارق','نتمنى أن تحمل لك السنة الجديدة راحة ونجاحاً وأياماً جميلة.'],
+ ['حنان','دفء العائلة يكبر بتفاصيلك الجميلة. كل عام وأنت بخير.'],
+ ['نايل','بداية جديدة وحياة مليئة بالمودة والفرح، نتمنى لك أجمل الأيام.'],
+ ['ماريا','أهلاً بك في حكايتنا العائلية، نتمنى أن تكون أيامك بيننا مليئة بالمحبة.'],
+ ['عادل','العائلة تكبر وتبقى صلتها أجمل ما فيها. كل عام وأنت بخير.'],
+ ['نصيرة','شكراً لما تضيفينه من مودة ودفء إلى عائلتنا.'],
+ ['نزيهة','لك في حكايتنا مكان لا يشبهه مكان. سنة سعيدة مليئة بالطمأنينة.'],
+ ['فايزة','نتمنى لك عاماً يحمل الخير والفرح ويقرّب كل ما تتمنينه.'],
+ ['حسيبة','تبقى اللمة أجمل حين نكون قريبين من بعضنا. كل عام وأنت بخير.'],
+ ['حياة','شكراً لأنك جزء من هذه العائلة الكبيرة، ونتمنى لك عاماً جميلاً.'],
+ ['نسيمة','لك حضورك ومكانتك في قلوبنا، ونتمنى لك أياماً هادئة وسعيدة.'],
+ ['سعاد','يبقى أثرك الطيب حاضراً في حكايتنا، ونسأل الله لك الرحمة والمغفرة.']
+];
+const cards=$('#peopleCards');
+family.forEach(([name,msg])=>{const b=document.createElement('button');b.className='person-card';b.innerHTML=`<div class="name">${name}</div><div class="hint">اضغط لفتح رسالتك</div>`;b.onclick=()=>{ $('#letterTitle').textContent='إلى '+name;$('#letterBody').textContent=msg;$('#letterModal').classList.add('show')};cards.appendChild(b)});
+$('#closeLetter').onclick=()=>$('#letterModal').classList.remove('show');
+$('#letterModal').addEventListener('click',e=>{if(e.target.id==='letterModal')$('#letterModal').classList.remove('show')});
+$('#toWishes').onclick=()=>show('wishesScene');
+$('#addWish').onclick=()=>{const name=$('#wishName').value.trim(),wish=$('#wishText').value.trim();if(!wish){alert('اكتبوا الأمنية أولاً.');return}const el=document.createElement('div');el.className='wish';el.textContent=wish+(name?' — '+name:'');$('#wishList').prepend(el);$('#wishText').value=''};
+$('#toFinal').onclick=()=>show('finalScene');
+$('#restart').onclick=()=>{filmIndex=0;updateFilm();$('#door').classList.remove('open');show('welcome')};
+const tree=$('#tree');for(let i=0;i<22;i++){const o=document.createElement('i');o.className='orb';o.style.left=(Math.random()*340-170)+'px';o.style.bottom=(100+Math.random()*330)+'px';o.style.animationDelay=(Math.random()*2)+'s';tree.appendChild(o)}
+</script>
+</body>
+</html>
